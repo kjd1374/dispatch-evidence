@@ -1,0 +1,66 @@
+[
+  {
+    "name": "01-register",
+    "query": "thirteen packing wave",
+    "objectId": "sha256-27ed4b874a727dab9b4b1c6ebb3a8f2e86d44805180c30b8574874752f48c4a0",
+    "sourceSha256": "ca1b482102382981b1e26155b1acb6811d9934d5a4a005586b572a8fd06b2463",
+    "receiptId": "qr_62ad2933eae84c6cb57eb973",
+    "bundleSha256": "sha256-81bf65b3c3afdfc47502e4eebc6d1916e16485c1e4b3cd5be8e22833028a639f"
+  },
+  {
+    "name": "02-frozen",
+    "query": "settled pending pause",
+    "objectId": "sha256-0d81b4cd6a88375f88b5e8611f7fa5cbf0f88a41b203ece6f9613fce72dc64ce",
+    "sourceSha256": "832f844c9cba98695adcb2edd9d79f13a89a6ae9794d56ae20108c9b81e9463b",
+    "receiptId": "qr_5327b6bfff4446daafd0f315",
+    "bundleSha256": "sha256-d52b861edd66e3addeda5555a9cc5722f00fa76f11d71fc589b2b9e81f6eb6a8"
+  },
+  {
+    "name": "03-moving",
+    "query": "blind resend delayed",
+    "objectId": "sha256-ea28a07cedc26cde20a0564a3db2bb76e89deab35a9871e557f518a82a175be7",
+    "sourceSha256": "9c9af4b36cea6a888b9e7b690bd5924ca6aed7a97ff30ded6b17c3defd4efdc2",
+    "receiptId": "qr_da1601cd2e3b491b9c2cad90",
+    "bundleSha256": "sha256-fff1974da3e29c04a712f90ec5790944c3ea0791ff7489ff1917483a1c3ff7be"
+  },
+  {
+    "name": "04-forced",
+    "query": "three eligible slips",
+    "objectId": "sha256-995a3c1c5c95c7cf6725e37bd376ef226406ffcc02be66e4299faaa324d4904d",
+    "sourceSha256": "d122d4ef64e37f099c45efb30e1ea6ff32a9262241b1322c4593c7026930124e",
+    "receiptId": "qr_664a0af80a2944619c4a8480",
+    "bundleSha256": "sha256-b1597aaade7b0168dc7413b1cca59f286382d61c6a9e0b03e8c77075c5fac534"
+  },
+  {
+    "name": "05-witnesses",
+    "query": "swap first two waves",
+    "objectId": "sha256-5b53a41b532eaa519b3ea8c6967874bc43392a6c5c8ab95ef02e1a852d2e8167",
+    "sourceSha256": "ed717f610a4c934084acb57b729b3eb7ed166b9ee43183d5bdc7fd4a18719511",
+    "receiptId": "qr_48b1ad4283944bafbe9b655b",
+    "bundleSha256": "sha256-1b0a7eb3c4693899e3a0dcc230147744b59ebccf74931c96f0b19771908e5d17"
+  },
+  {
+    "name": "06-budget",
+    "query": "fixed checklist questions",
+    "objectId": "sha256-57d651e8c0810786a4b1e7fe294c9e153289f69db9750e8ea24b344dc5af6404",
+    "sourceSha256": "7979b3f4b854af8874d4f3a073ad7e650449d79dfcdb6316a3ccf9c354afb590",
+    "receiptId": "qr_6e4696caab7f499bb20acf84",
+    "bundleSha256": "sha256-85e2b02b5138a857cd842551b4dcac6af4ac80835c0bc6357b3c2464e605f028"
+  },
+  {
+    "name": "07-conflict",
+    "query": "clerk contradiction",
+    "objectId": "sha256-904676bc97a77bdf70050a75cf4acd5884b008ab4d7b5939e0a0689a0e2ae2a1",
+    "sourceSha256": "35f79d0b91598ae9b3c24fe16b63a1a543fe53697714dff58ccbd85ce3d97875",
+    "receiptId": "qr_7db0fb40eaf64f3cbfb9a8c8",
+    "bundleSha256": "sha256-702e3d47b4a0e716430ed4b80a2fb94e68f63469864afbe3301932a997885c90"
+  },
+  {
+    "name": "08-korean",
+    "query": "\"추가 발주 판단\"",
+    "objectId": "sha256-60cc098f3b6727591fc52c27f053f7bbf331ed287339e1c666cea8264d95269c",
+    "sourceSha256": "d7c898fc87cb10daa2c2106f27b1b4f4151bf9db57c277aa2ac0f3e6df6fdfe2",
+    "receiptId": "qr_2060dfce83a748479b6f7340",
+    "bundleSha256": "sha256-5b95b8020fe33fc6b107347e7da6d4e2002cbea7d78d0788024fbdd9f0ec902f"
+  }
+]

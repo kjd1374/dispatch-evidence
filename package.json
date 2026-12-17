@@ -1,0 +1,25 @@
+{
+  "name": "dispatch-evidence",
+  "version": "1.0.0",
+  "description": "Which orders can be safely resent after a lost acknowledgement? A synthetic evidence pack and an exact, offline decision lab.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "proof": "node tools/proof.mjs check",
+    "fresh": "node tools/proof.mjs fresh",
+    "render": "node tools/render.mjs",
+    "check": "npm test && npm run proof && node tools/render.mjs --check"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

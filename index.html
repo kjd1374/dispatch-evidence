@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="An offline dispatch exercise. Use exact counts and yes/no questions to reconstruct what happened to thirteen order lines after a lost acknowledgement.">
+<link rel="canonical" href="https://baljugalpi.spacev-7383.chatgpt.site/dispatch">
+<meta property="og:title" content="Dispatch K7 · Which slips can we resend?">
+<meta property="og:description" content="Six possible ledgers and one lost acknowledgement. Use the counts to decide what can be resent. A synthetic offline exercise in English and Korean.">
+<title>Which slips can we resend? · Dispatch K7</title>
+<style>:root{--ink:#163936;--sub:#49625e;--line:#d6dbd2;--paper:#fffef9;--bg:#f5f4ed;--lime:#caedb7;--gold:#ffda76;--soft:#ecf1eb;--orange:#9d411c;--radius:18px}
+*{box-sizing:border-box}
+body{width:min(1136px,100% - 64px);margin:auto;background:var(--bg);color:var(--ink);font:16px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.014em}
+h1,h2,h3,p{margin:0}button,select{color:inherit;background:none;font:inherit;line-height:1.35;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cf5c2a;outline-offset:4px}
+button:not(:disabled):hover{box-shadow:0 0 0 2px #60847778}
+button:disabled{cursor:default;opacity:.48}
+[hidden]{display:none!important}
+header,footer,.cap,.mast,.tools,.brand,.modes,.legend,.reply,.legend li,.refline{display:flex;align-items:center}
+header,footer,.cap,.mast{justify-content:space-between;gap:16px}
+header{height:77px;border-bottom:1px solid #bec8bf}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.055em;gap:10px}
+.brand b{font-size:17px;padding:2px 6px;background:var(--ink);color:var(--paper);border-radius:5px;letter-spacing:0}
+.tools{gap:9px;font-size:14px}
+#lang{border:0;text-decoration:underline;text-underline-offset:4px}
+#reset{background:var(--paper)}
+.mast{margin:36px 0 25px}
+.eyebrow{color:#2c6859;font-size:13px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1{font:normal clamp(36px,4.8vw,62px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.048em;margin:9px 0 10px}
+html:lang(ko){word-break:keep-all}
+html:lang(ko) h1{font:750 clamp(30px,4.2vw,50px)/1.16 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.064em}
+#question{max-width:810px;color:var(--sub);font-size:17px}
+.clock{flex:0 0 auto;padding:11px 22px;display:grid;justify-items:center;gap:2px;transform:rotate(3deg);margin-right:4px;border:1.6px dashed #8ca196;border-radius:14px;color:#42665c}
+.clock b{font:600 32px/1.15 ui-monospace,monospace}
+.clock span{font-size:12px;font-weight:690;text-transform:uppercase;letter-spacing:.09em}
+.modes{gap:4px;background:#e5e8df;padding:5px;border-radius:13px;width:fit-content}
+.modes button{font-size:15px;border:0;padding:10px 18px}
+.modes button[aria-pressed=true]{background:var(--ink);color:white}
+#story{margin:13px 0 19px;line-height:1.5;max-width:940px}
+.work{display:grid;grid-template-columns:1.46fr 1fr;gap:20px;align-items:start}
+#ledger,#ask,details{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+#ledger,#ask,.answer{padding:24px 26px}
+.cap{gap:6px;flex-wrap:wrap}
+h2{font-size:21px;line-height:1.32;letter-spacing:-.045em}
+#worlds{font-size:14px;background:var(--soft);color:#285948;border-radius:20px;padding:4px 11px;font-weight:650}
+.note{font-size:14px;color:var(--sub);margin:6px 0 15px}
+table{border-collapse:separate;width:100%;border-spacing:6px 6px;table-layout:fixed;letter-spacing:-.012em}
+td,th{padding:0;text-align:center;vertical-align:middle}
+th{font-size:13px;font-weight:640;color:var(--sub);line-height:1.2}
+thead th:first-child{width:10%}thead th:last-child{width:11%}
+tbody th{font-size:17px;font-weight:735}tfoot td,td.sum{font:700 18px/1.4 ui-monospace,monospace}
+tfoot td:last-child{border-radius:9px;background:var(--ink);color:#fff;padding:4px 1px}
+td button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:15px 4px;font:650 16px/1.2 ui-monospace,monospace}
+td button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+td.none{background:repeating-linear-gradient(-45deg,transparent,transparent 5px,#e7e8df 5px,#e7e8df 7px);border-radius:9px}
+td .icon{font:700 16px/1 sans-serif}
+.pass{background:#d2eada;border-color:#b1d6c3;color:#0b543a}.retry{background:var(--gold);border-color:#dbab33;color:#573b0e}
+.wait{background:#f5f5ef;color:#526057;border-color:#e2e3da}.warn{background:#fde3d5;color:#7a381e;border-color:#f6c0aa}
+.legend{gap:9px 17px;flex-wrap:wrap;margin:15px 0 19px;padding:0;list-style:none;color:#3d5552;font-size:14px}.legend li{gap:6px}
+.legend i{display:inline-grid;place-items:center;border-radius:6px;border-width:1px;border-style:solid;width:22px;height:22px;font-weight:700;font-style:normal}
+#look{padding:14px 16px;background:#f2f4eb;border-radius:12px;font-size:15px;overflow-wrap:anywhere}
+#look strong{font-size:16px}#look p{margin-top:4px}#look .example{display:flex;align-items:baseline;gap:8px;font-size:13px;flex-wrap:wrap;margin-top:8px}
+.example b{min-width:92px}code{font:14px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+.right{display:grid;gap:18px}
+.answer{border-radius:var(--radius);background:var(--ink);color:var(--paper)}
+.answer h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#cfdfd7}
+.answer h3{font-size:clamp(25px,3.2vw,38px);line-height:1.25;letter-spacing:-.05em;margin:12px 0 10px;color:var(--gold)}
+.answer p{font-size:16px;line-height:1.6}
+.answer .sublabel{font-size:14px;margin-top:16px;padding-top:12px;border-top:1px solid #52756c;color:#d1e7dc}
+#asktext{margin:12px 0 14px}
+#undo{font-size:14px;padding:4px 8px;border:none;text-decoration:underline;text-underline-offset:3px}
+.reply{gap:10px}.reply button{flex:1;font-size:15px;padding:12px 6px;background:#fff}.reply button:first-child{background:var(--lime);border-color:#aac99e}
+#path{margin-top:13px;color:var(--sub);font-size:14px}
+.below{margin-top:20px;display:grid;gap:10px}
+summary{cursor:pointer;padding:16px 22px;font-weight:650}
+.inside{padding:2px 22px 22px;color:#34514c;overflow-wrap:anywhere}
+.inside p+p{margin-top:8px}
+.refline{gap:15px;border-bottom:1px solid var(--line);padding:9px 0}
+.refline b{white-space:nowrap}
+.digests{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 15px;align-items:center;margin:16px 0}
+.digests code{word-break:break-all}
+select{max-width:100%;background:white;width:100%}
+pre{font:14px/1.6 ui-monospace,monospace;letter-spacing:0;word-break:break-word;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#eef1e8;border-radius:12px}
+footer{font-size:14px;color:var(--sub);flex-wrap:wrap;padding:18px 0 48px}
+@media(max-width:940px){.work{grid-template-columns:1fr 1fr}.clock{display:none}#ledger,#ask,.answer{padding:19px}body{width:calc(100% - 36px)}table{border-spacing:5px}td button{gap:4px;font-size:14px}}
+@media(max-width:800px){.work{grid-template-columns:1fr;gap:14px}.right{gap:14px}.mast{margin:26px 0 20px}.modes{width:100%}.modes button{flex:1;padding:11px 6px}header{height:68px}#story{font-size:15px}h1{font-size:42px}}
+@media(max-width:530px){header{height:62px}.brand{font-size:17px;gap:6px}.brand svg{width:27px}.brand b{font-size:14px}.tools{gap:2px}.tools button{font-size:13px;padding:7px 9px}
+body{width:calc(100% - 28px)}h1{font-size:37px}.eyebrow{font-size:11px}.mast{margin-top:20px}#question{font-size:16px}.modes{padding:4px;gap:2px}.modes button{font-size:13px;padding:9px 3px;line-height:1.3}
+#ledger{padding:16px 10px}.cap,.note,.legend{margin-inline:4px}
+h2{font-size:18px}#worlds{font-size:12px;padding:4px 9px}
+#story{margin:11px 0 15px}table{border-spacing:4px 6px}th{font-size:12px}thead th:first-child{width:9%}thead th:last-child{width:10%}
+td button{font-size:13px;flex-direction:column;gap:5px;padding:8px 0}td .icon{font-size:14px}.legend{font-size:13px;gap:7px 10px}.legend i{width:18px;height:18px}
+#look{font-size:14px;padding:11px}.example code{font-size:12px}.example b{min-width:64px}
+summary{padding:16px 14px}.inside{padding:0 14px 16px}.digests{grid-template-columns:1fr}
+.inside,select{font-size:15px}pre{font-size:12px;padding:12px}footer{gap:5px}}
+@media(max-width:360px){.modes button{font-size:12px}.tools button{padding-inline:6px}h1{font-size:32px}.cap{gap:8px}.brand{font-size:16px}#worlds{font-size:11px}th{font-size:11px}.legend{gap:5px 8px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 38" width="36" height="36"><path fill="#f7cd62" stroke="#193d38" stroke-width="2" d="m19 2 16 8v17l-16 9-16-9V10Z"/><path fill="none" stroke="#193d38" stroke-linejoin="round" stroke-width="2" d="m3 10 16 8 16-8M19 18v18M11 6l16 8v7"/></svg><span>Dispatch <b>K7</b></span></div>
+<div class="tools"><button id="lang" lang="ko">한국어</button><button id="reset"></button></div></header>
+<main>
+<section class="mast"><div><p class="eyebrow" id="intro"></p><h1 id="heading"></h1><p id="question"></p></div><div class="clock"><b>14:05</b><span id="stamp"></span></div></section>
+<div class="modes" role="group" id="modes"><button data-mode="frozen"></button><button data-mode="moving"></button><button data-mode="conflict"></button></div>
+<p id="story"></p>
+<div class="work">
+<section id="ledger"><div class="cap"><h2 id="gridtitle"></h2><span id="worlds"></span></div>
+<p class="note" id="instructions"></p>
+<table id="matrix"></table>
+<ul class="legend" id="legend"></ul>
+<div id="look" aria-live="polite"></div>
+</section>
+<section class="right">
+<div class="answer"><div id="result" aria-live="polite"></div></div>
+<div id="ask"><div class="cap"><h2 id="next"></h2><button id="undo"></button></div><p id="asktext"></p><div class="reply"><button data-choice="yes"></button><button data-choice="no"></button></div><p id="path"></p></div>
+</section>
+</div>
+<div class="below">
+<details id="options"><summary id="showall"></summary><div class="inside" id="scenarios"></div></details>
+<details id="evidence"><summary id="sourceLabel"></summary><div class="inside"><p id="limits"></p><div class="digests"><b>SHA-256</b><code id="hash"></code><b>stateRoot</b><code id="root"></code></div><select id="sources" aria-label="Evidence card"></select><pre id="record"></pre><pre id="receipt"></pre></div></details>
+</div>
+</main>
+<footer><span id="notice"></span><span>Apache-2.0 · K7</span></footer>
+<noscript>Open this file with JavaScript enabled to explore the ledger.</noscript>
+<script>'use strict'
+// The register is tiny on purpose. A world is a bit mask of the accepted slips.
+// There is no queue client here. A decision never submits an order.
+function readRegister(text) {
+  const part = text.split('```json\n')
+  if (part.length !== 2 || !part[1].includes('\n```')) throw Error('Expected one register')
+  return JSON.parse(part[1].split('\n```')[0])
+}
+function pop(mask) {
+  let n = 0
+  for (let m = mask; m; m &= m - 1) n++
+  return n
+}
+function makeAudit(data) {
+  const {grid, waves, docks} = data
+  if (![grid, waves, docks].every(xs => Array.isArray(xs) && xs.length === 4) ||
+      !grid.every(row => Array.isArray(row) && row.length === 4)) throw Error('Expected a 4 × 4 register')
+  const ids = grid.flat().filter(id => id !== null)
+  if (!ids.length || ids.some(id => typeof id !== 'string' || !/^S[0-9]{2}$/.test(id)) || new Set(ids).size !== ids.length)
+    throw Error('Invalid or duplicate slip')
+  const bits = new Map(ids.map((id,i) => [id, 1 << i]))
+  function bit(id) {
+    if (!bits.has(id)) throw Error('Unknown slip')
+    return bits.get(id)
+  }
+  const names = m => ids.filter(id => m & bit(id))
+  const sum = (label, cells, count) => {
+    if (!Number.isInteger(count) || count < 0 || count > 4) throw Error('Invalid count')
+    const mask = cells.reduce((m, id) => id === null ? m : m | bit(id), 0)
+    return {label, mask, count}
+  }
+  const totals = [
+    ...waves.map((n,i) => sum('Wave ' + 'ABCD'[i], grid[i], n)),
+    ...docks.map((n,i) => sum('Dock ' + (i+1), grid.map(row => row[i]), n))
+  ]
+  function factsFor(answers) {
+    if (!Array.isArray(answers) || answers.length > ids.length) throw Error('Invalid observations')
+    return totals.concat(answers.map(({id,accepted}) => {
+      if (typeof accepted !== 'boolean') throw Error('Use a yes/no answer')
+      return {label:id, mask:bit(id), count:Number(accepted)}
+    }))
+  }
+  function enumerate(facts) {
+    const result = []
+    outer: for (let w = 0; w < 2 ** ids.length; w++) {
+      for (const f of facts) if (pop(w & f.mask) !== f.count) continue outer
+      result.push(w)
+    }
+    return result
+  }
+  const base = enumerate(totals)
+  function remaining(answers = []) {
+    const extra = factsFor(answers).slice(totals.length)
+    return base.filter(w => extra.every(f => pop(w & f.mask) === f.count))
+  }
+  function summarize(worlds, state) {
+    if (!['frozen','moving'].includes(state)) throw Error('Unknown queue state')
+    const skip = [], candidate = [], hold = [], absent = [], ambiguous = []
+    const consistent = worlds.length > 0
+    for (const id of ids) {
+      const n = worlds.filter(w => w & bit(id)).length
+      if (!consistent) hold.push(id)
+      else if (n === worlds.length) skip.push(id)
+      else if (n === 0) {
+        absent.push(id)
+        if (state === 'frozen') candidate.push(id)
+        else hold.push(id)
+      } else {
+        ambiguous.push(id)
+        hold.push(id)
+      }
+    }
+    return {consistent, skip, candidate, hold, absent, ambiguous}
+  }
+  function witness(worlds,id) {
+    const b = bit(id)
+    const yes = worlds.find(w => w & b), no = worlds.find(w => !(w & b))
+    return yes === undefined || no === undefined ? null : {yes:names(yes),no:names(no)}
+  }
+  // A contradiction can have several explanations. For a single disputed note
+  // search by cardinality, with the original grid as background knowledge.
+  function explainConflict(answers) {
+    if (answers.length > 1) throw Error('Review one disputed note at a time')
+    const facts = factsFor(answers)
+    if (enumerate(facts).length) return []
+    for (let size = 1; size <= facts.length; size++) {
+      for (let mask = 1; mask < 2 ** facts.length; mask++) {
+        if (pop(mask) !== size) continue
+        const subset = facts.filter((_,i) => mask & (1 << i))
+        if (enumerate(subset).length === 0) return subset
+      }
+    }
+    throw Error('Could not isolate conflict')
+  }
+  // A yes/no question partitions the remaining worlds. Minimize the longest
+  // root-to-leaf path, then the sum of path lengths, then use register order.
+  const memo = new Map()
+  function strategy(worlds) {
+    if (worlds.length === 0) return null
+    if (worlds.length === 1) return {depth:0,total:0,accepted:names(worlds[0])}
+    if (worlds.length > 12) throw Error('This teaching solver supports at most twelve feasible ledgers')
+    const key = worlds.join(',')
+    if (memo.has(key)) return memo.get(key)
+    let best
+    for (const id of ids) {
+      const b = bit(id)
+      const yes = worlds.filter(w => w & b), no = worlds.filter(w => !(w & b))
+      if (!yes.length || !no.length) continue
+      const left = strategy(yes), right = strategy(no)
+      const depth = 1 + Math.max(left.depth, right.depth)
+      const total = worlds.length + left.total + right.total
+      if (!best || depth < best.depth || (depth === best.depth && total < best.total)) {
+        best = {id, depth, total, yes:left, no:right}
+      }
+    }
+    memo.set(key,best)
+    return best
+  }
+  function fixed(worlds) {
+    if (worlds.length < 2) return []
+    let best = 2 ** ids.length - 1
+    for (let subset = 1; subset < 2 ** ids.length; subset++) {
+      if (pop(subset) >= pop(best)) continue
+      if (new Set(worlds.map(w => w & subset)).size === worlds.length) best = subset
+    }
+    return names(best)
+  }
+  return {ids, bit, names, totals, factsFor, enumerate, remaining, summarize, witness, explainConflict, strategy, fixed}
+}
+
+const sample = {"input":{"batch":"K7","cutoff":"14:05","grid":[["S01","S02","S03",null],["S04","S05","S06","S07"],[null,null,"S08","S09"],["S10","S11","S12","S13"]],"waves":[1,2,1,2],"docks":[1,1,1,3]},"cards":[{"name":"01-register","query":"thirteen packing wave","objectId":"sha256-27ed4b874a727dab9b4b1c6ebb3a8f2e86d44805180c30b8574874752f48c4a0","sourceSha256":"ca1b482102382981b1e26155b1acb6811d9934d5a4a005586b572a8fd06b2463","receiptId":"qr_62ad2933eae84c6cb57eb973","bundleSha256":"sha256-81bf65b3c3afdfc47502e4eebc6d1916e16485c1e4b3cd5be8e22833028a639f","content":"# Dispatch register for batch K7\n\nA store transmitted thirteen distinct unit orders at 14:00. Its acknowledgement was lost. Every line belongs to one packing wave (rows A–D) and one dock (columns 1–4). A line either entered the supplier's queue once or did not enter. The supplier returned two sets of exact counts at 14:05. The row totals and column totals count the same acceptances.\n\n```json\n{\n  \"batch\": \"K7\",\n  \"cutoff\": \"14:05\",\n  \"grid\": [\n    [\"S01\", \"S02\", \"S03\", null],\n    [\"S04\", \"S05\", \"S06\", \"S07\"],\n    [null, null, \"S08\", \"S09\"],\n    [\"S10\", \"S11\", \"S12\", \"S13\"]\n  ],\n  \"waves\": [1, 2, 1, 2],\n  \"docks\": [1, 1, 1, 3]\n}\n```\n\nNull marks a combination that was never submitted. The thirteen slips represent thirteen units. An accepted total of six leaves seven unaccepted. It does not identify the seven slips. A count by dock is not a second order feed.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_62ad2933eae84c6cb57eb973","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-81bf65b3c3afdfc47502e4eebc6d1916e16485c1e4b3cd5be8e22833028a639f","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}},{"name":"02-frozen","query":"settled pending pause","objectId":"sha256-0d81b4cd6a88375f88b5e8611f7fa5cbf0f88a41b203ece6f9613fce72dc64ce","sourceSha256":"832f844c9cba98695adcb2edd9d79f13a89a6ae9794d56ae20108c9b81e9463b","receiptId":"qr_5327b6bfff4446daafd0f315","bundleSha256":"sha256-d52b861edd66e3addeda5555a9cc5722f00fa76f11d71fc589b2b9e81f6eb6a8","content":"# Frozen queue rule\n\nIn the frozen branch the supplier has stopped all writes for batch K7. Every in-flight request has settled, no retry is pending and the pause holds throughout review. All lines are eligible and no customer has cancelled. Only in this branch may the reviewer mark a line as a resend candidate when every consistent reconstruction puts it outside the queue.\n\nIf every reconstruction says accepted, skip the line. If the reconstructions disagree, ask about a specific line or hold it. If there are no reconstructions, stop the batch and reconcile the evidence. Empty evidence is never authority to act.\n\nA candidate is a decision for this exercise only. This pack has no supplier connection, cannot place orders, and never transmits a retry.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_5327b6bfff4446daafd0f315","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d52b861edd66e3addeda5555a9cc5722f00fa76f11d71fc589b2b9e81f6eb6a8","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}},{"name":"03-moving","query":"blind resend delayed","objectId":"sha256-ea28a07cedc26cde20a0564a3db2bb76e89deab35a9871e557f518a82a175be7","sourceSha256":"9c9af4b36cea6a888b9e7b690bd5924ca6aed7a97ff30ded6b17c3defd4efdc2","receiptId":"qr_da1601cd2e3b491b9c2cad90","bundleSha256":"sha256-fff1974da3e29c04a712f90ec5790944c3ea0791ff7489ff1917483a1c3ff7be","content":"# Moving queue rule\n\nIn the moving branch the tally is still accurate for 14:05, but the original request may finish after that cut. No lock or guarantee against a duplicate exists. Keep every unresolved line on hold. Even proof that S08 was absent at the cutoff cannot make a blind resend safe at 14:06.\n\nTo see why, start with either valid reconstruction and let a delayed write for S08 arrive at 14:05:01. The 14:05 reports still agree. Without a fresh, settled view or an appropriate supplier-side guarantee, the next write could create a duplicate. Do not promote a historical absence into present permission.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_da1601cd2e3b491b9c2cad90","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-fff1974da3e29c04a712f90ec5790944c3ea0791ff7489ff1917483a1c3ff7be","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}},{"name":"04-forced","query":"three eligible slips","objectId":"sha256-995a3c1c5c95c7cf6725e37bd376ef226406ffcc02be66e4299faaa324d4904d","sourceSha256":"d122d4ef64e37f099c45efb30e1ea6ff32a9262241b1322c4593c7026930124e","receiptId":"qr_664a0af80a2944619c4a8480","bundleSha256":"sha256-b1597aaade7b0168dc7413b1cca59f286382d61c6a9e0b03e8c77075c5fac534","content":"# Forced slip proof\n\nDock 4 took three orders. It has exactly three eligible slips, S07, S09 and S13. All three were accepted. Wave C took exactly one, and S09 already fills that place. The only other C slip, S08, was therefore absent at 14:05.\n\nThree waves (A, B and D) now each need one acceptance across the first three docks. Each of those docks needs one. Their remaining nine cells form a permutation. There are six valid completions. Every remaining slip occurs in two completions and is missing from four. These counts describe possibilities, not probabilities.\n\nS08 is the only immediate resend candidate in a frozen, consistent batch. Seven absent units do not imply seven known absences.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_664a0af80a2944619c4a8480","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-b1597aaade7b0168dc7413b1cca59f286382d61c6a9e0b03e8c77075c5fac534","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}},{"name":"05-witnesses","query":"swap first two waves","objectId":"sha256-5b53a41b532eaa519b3ea8c6967874bc43392a6c5c8ab95ef02e1a852d2e8167","sourceSha256":"ed717f610a4c934084acb57b729b3eb7ed166b9ee43183d5bdc7fd4a18719511","receiptId":"qr_48b1ad4283944bafbe9b655b","bundleSha256":"sha256-1b0a7eb3c4693899e3a0dcc230147744b59ebccf74931c96f0b19771908e5d17","content":"# Opposite witnesses for S01\n\nTwo possible supplier ledgers for exactly the same totals are\n\n- W1 accepts S01, S05, S07, S09, S12 and S13.\n- W2 accepts S02, S04, S07, S09, S12 and S13.\n\nSwap the first two waves' choices of docks 1 and 2. All eight totals remain fixed. Resending S01 is a duplicate under W1. Skipping it would leave a unit missing under W2. Both claims about the totals survive a perfect integrity check.\n\nA decision host can return the two ledgers as a certificate of ambiguity. It should ask for the minimum extra evidence that resolves the decision the user actually needs. A single direct check of S01 settles S01, even though it cannot identify the entire ledger.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_48b1ad4283944bafbe9b655b","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-1b0a7eb3c4693899e3a0dcc230147744b59ebccf74931c96f0b19771908e5d17","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}},{"name":"06-budget","query":"fixed checklist questions","objectId":"sha256-57d651e8c0810786a4b1e7fe294c9e153289f69db9750e8ea24b344dc5af6404","sourceSha256":"7979b3f4b854af8874d4f3a073ad7e650449d79dfcdb6316a3ccf9c354afb590","receiptId":"qr_6e4696caab7f499bb20acf84","bundleSha256":"sha256-85e2b02b5138a857cd842551b4dcac6af4ac80835c0bc6357b3c2464e605f028","content":"# Adaptive questions versus a fixed checklist\n\nQuestions here have exactly two answers. Each asks whether a named slip was accepted by 14:05. The goal is to identify all thirteen states. The answers are truthful, the snapshot is fixed and all six possible ledgers are initially available.\n\nSix alternatives cannot be separated by two yes/no questions. Three suffice. Ask S01 first. After yes, ask S05 to finish. After no, ask S02 to locate A's dock. Two completions remain. In either branch, dock 1 is still available to B. Ask S04 to distinguish the last two ledgers. Wave D gets the last free dock.\n\nA single email listing questions in advance needs four line checks in the worst case. Checking S01, S02, S04 and S05 locates both A and B and therefore D. Exhaustively checking all sets of up to three lines shows none separates all six ledgers. Count questions separately from round trips. A four-line email can require less waiting.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_6e4696caab7f499bb20acf84","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-85e2b02b5138a857cd842551b4dcac6af4ac80835c0bc6357b3c2464e605f028","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}},{"name":"07-conflict","query":"clerk contradiction","objectId":"sha256-904676bc97a77bdf70050a75cf4acd5884b008ab4d7b5939e0a0689a0e2ae2a1","sourceSha256":"35f79d0b91598ae9b3c24fe16b63a1a543fe53697714dff58ccbd85ce3d97875","receiptId":"qr_7db0fb40eaf64f3cbfb9a8c8","bundleSha256":"sha256-702e3d47b4a0e716430ed4b80a2fb94e68f63469864afbe3301932a997885c90","content":"# Contradiction drill\n\nOnly in this drill, add a clerk's note reporting that S08 was accepted in K7 by 14:05. Keep the original register. Do not repair either count, change the cutoff or silently prefer the note.\n\nThree facts suffice for a contradiction. Dock 4 counted three, so it contains S09. Wave C counted one, so it cannot also contain S08. The clerk says it does. Each proper subset of these three facts is satisfiable on the same grid when the other observations are set aside. That makes this an inclusion-minimal explanation. It does not identify which fact is wrong.\n\nHold the whole batch. Ask the supplier for a corrected report with its exact cutoff. The note eliminates all six previously feasible ledgers. The number of approved resends is zero.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_7db0fb40eaf64f3cbfb9a8c8","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-702e3d47b4a0e716430ed4b80a2fb94e68f63469864afbe3301932a997885c90","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}},{"name":"08-korean","query":"\"추가 발주 판단\"","objectId":"sha256-60cc098f3b6727591fc52c27f053f7bbf331ed287339e1c666cea8264d95269c","sourceSha256":"d7c898fc87cb10daa2c2106f27b1b4f4151bf9db57c277aa2ac0f3e6df6fdfe2","receiptId":"qr_2060dfce83a748479b6f7340","bundleSha256":"sha256-5b95b8020fe33fc6b107347e7da6d4e2002cbea7d78d0788024fbdd9f0ec902f","content":"# 추가 발주 판단\n\n오후 두 시에 전송한 K7 발주서 13행의 접수 응답을 받지 못했습니다. 14시 5분 기준으로 공급처가 접수한 수량은 6개입니다. 어느 6개인지는 거래처가 알려 주지 않았습니다.\n\n4번 출고대가 3개를 접수했습니다. 가능한 행은 S07, S09, S13뿐이므로 모두 접수됐습니다. C조의 1개는 S09로 확정됩니다. 같은 조의 S08은 그 시각에 접수되지 않았습니다. 나머지 9개는 여섯 가지 접수 내역 중 어디에 해당하는지 확인해야 합니다.\n\n처리 중인 요청도 없고 접수도 일시 정지된 상황에서만 S08을 추가 발주 후보로 분류합니다. 뒤늦게 처리될 수 있다면 보류합니다. S08까지 접수됐다는 메모가 추가되면 합계와 충돌하므로, 전체 발주를 멈추고 기준 시각과 집계를 다시 확인합니다.\n\n이 자료는 가상의 사례입니다. 조회 기록 검증이 성공해도 실제 주문이 접수됐는지 알 수 없으며 이 도구는 발주서를 전송하지 않습니다.\n","verification":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_2060dfce83a748479b6f7340","byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"citation":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-5b95b8020fe33fc6b107347e7da6d4e2002cbea7d78d0788024fbdd9f0ec902f","pack":{"byteSha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116"}}}],"pin":{"sha256":"2dbaac59f4592934f6a6ab7e1d8678e4297c203cbf35698a84382fe05c504d27","stateRoot":"sha256-4147035c03cdab34f1e37e4d5a6220e1299b22afe64a114312659768ea7b1116","bytes":13699,"chunks":8}}
+const $ = id => document.getElementById(id)
+const set = (id,value) => {$(id).textContent=value}
+const node = (tag,value,style) => {
+  const e=document.createElement(tag)
+  if(value!==null)e.textContent=value
+  if(style)e.className=style
+  return e
+}
+const data=sample.input, a=makeAudit(data), disputed=[{id:'S08',accepted:true}]
+const original=a.remaining(), fixedSet=a.fixed(original)
+let ko=location.hash==='#ko', mode='frozen', selected='S08', answers=[], ask=null
+const tr=(en,kr)=>ko?kr:en
+const labels=()=>({
+  pass:['✓',tr('Accepted','접수 확정')],retry:['↻',tr('Resend candidate','재발주 후보')],
+  wait:['?',tr('Hold','보류')],warn:['!',tr('Conflict','증거 충돌')]
+})
+const modeLabels=()=>({
+  frozen:tr('Frozen queue','접수 정지'),moving:tr('Still in flight','처리 중'),
+  conflict:tr('Conflicting note','모순된 메모')
+})
+const sentence=()=>({
+  frozen:tr('The supplier paused the queue. No pending writes, retries or cancellations. Which line can go on the resend list right now?',
+            '공급처가 접수를 일시 정지했습니다. 처리 중인 요청이나 재시도, 취소 건이 없습니다. 지금 재발주할 수 있는 행은 무엇일까요?'),
+  moving:tr('The counts are accurate at 14:05. A delayed write could still arrive at 14:06. Does a missing slip justify another submission?',
+            '14시 5분 기준 집계는 정확합니다. 14시 6분에 지연된 요청이 접수될 수 있어요. 앞서 빠졌던 번호를 재전송해도 될까요?'),
+  conflict:tr('A clerk says S08 had already been accepted by 14:05. Can that note and both sets of counts all be right?',
+            '담당자는 14시 5분까지 S08도 접수됐다고 말합니다. 이 메모와 두 집계가 모두 맞을 수 있을까요?')
+})
+function header(){
+  document.documentElement.lang=ko?'ko':'en'
+  set('lang',tr('한국어','English'))
+  $('lang').lang=ko?'en':'ko'
+  set('reset',tr('Reset','초기화'))
+  set('intro',tr('Order desk   /   Lost acknowledgement','발주 업무 실습    /    사라진 접수 응답'))
+  set('heading',tr('Which slips can we resend?','다시 보내도 되는 발주서는?'))
+  document.title=$('heading').textContent+' · Dispatch K7'
+  set('question',tr('13 slips sent. 6 accepted. All we have are the counts by packing wave and loading dock.',
+                    '발주서 13건을 보냈고 6건이 접수됐습니다. 접수 응답이 끊겨 포장조별, 출고대별 합계만 남았습니다.'))
+  set('stamp',tr('Cutoff','집계 시각'))
+  $('modes').setAttribute('aria-label',tr('Scenario','상황 선택'))
+  for (const b of document.querySelectorAll('[data-mode]')) {
+    b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+    b.textContent=modeLabels()[b.dataset.mode]
+  }
+  set('story',sentence()[mode])
+  set('gridtitle',tr('Dispatch register','발주 내역'))
+  set('instructions',tr('Select a slip to inspect the evidence. Striped spaces had no slip.','번호를 눌러 근거를 보세요. 빗금 칸에는 발주가 없습니다.'))
+  set('undo',tr('Undo','한 단계 뒤로'))
+  set('notice',tr('Synthetic case · Works offline · No orders are sent','가상 사례 · 오프라인 실행 · 실제 발주서는 전송하지 않습니다'))
+  set('sourceLabel',tr('Read the sources and receipt records','근거 자료와 조회 기록 보기'))
+  set('limits',tr('These are saved outputs. The CLI verifies the lookup and its image, not the truth of a supplier report. The small solver above checks the arithmetic independently. To recheck the evidence, run npm run proof in the repository after installing the pinned dependencies.',
+                   '아래는 저장된 검증 결과입니다. 조회 기록으로 확인하는 범위는 사용한 자료와 검색 결과까지입니다. 공급처의 보고가 사실인지는 따로 판단해야 합니다. 위 표의 수량은 별도로 계산했습니다. 저장소에서 지정 버전을 설치한 뒤 npm run proof로 조회 기록을 재검증할 수 있습니다.'))
+}
+function evidence(){
+  const row=sample.cards[Number($('sources').value)||0]
+  set('record',row.content)
+  set('receipt',row.query+'\n\n'+JSON.stringify(row.verification,null,2)+'\n\n'+JSON.stringify(row.citation,null,2))
+}
+function showGrid(ws,summary){
+  const {grid,docks,waves}=data
+  const status=id=>!summary.consistent?'warn':summary.candidate.includes(id)?'retry':summary.skip.includes(id)?'pass':'wait'
+  set('worlds',tr(ws.length+(ws.length===1?' possible ledger':' possible ledgers'),'가능한 내역 '+ws.length+'개'))
+  const table=$('matrix'), head=node('thead'), top=node('tr'),body=node('tbody'),foot=node('tfoot')
+  const headCell=(v,scope='col')=>{const h=node('th',v);h.scope=scope;return h}
+  top.append(headCell(tr('Wave','조')))
+  docks.forEach((_,i)=>top.append(headCell(tr('Dock '+(i+1),(i+1)+'번대'))))
+  top.append(headCell(tr('Total','합계')))
+  head.append(top)
+  const legend=labels()
+  for(const [index,line] of grid.entries()){
+    const r=node('tr')
+    r.append(headCell('ABCD'[index],'row'))
+    for(const id of line){
+      const c=node('td')
+      if (id===null) {
+        c.className='none'
+        c.setAttribute('aria-label',tr('No slip','발주 없음'))
+      } else {
+        const kind=status(id),btn=node('button',null,kind)
+        const icon=node('span',legend[kind][0],'icon')
+        icon.setAttribute('aria-hidden','true')
+        btn.append(icon,node('span',id))
+        btn.dataset.slip=id
+        btn.setAttribute('aria-pressed',String(id===selected))
+        btn.setAttribute('aria-label',id+' · '+legend[kind][1])
+        btn.onclick=()=>{
+          selected=id
+          table.querySelectorAll('[data-slip]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+          inspect(ws,summary)
+        }
+        c.append(btn)
+      }
+      r.append(c)
+    }
+    r.append(node('td',waves[index],'sum'))
+    body.append(r)
+  }
+  const r=node('tr')
+  r.append(headCell(tr('Total','합계'),'row'))
+  docks.forEach(n=>r.append(node('td',n)))
+  r.append(node('td',docks.reduce((x,y)=>x+y,0)))
+  foot.append(r)
+  table.replaceChildren(head,body,foot)
+  table.setAttribute('aria-label',tr('Accepted totals by wave and dock','포장조와 출고대별 접수 합계'))
+  $('legend').replaceChildren()
+  const types=summary.consistent?(mode==='moving'?['pass','wait']:['pass','retry','wait']):['warn']
+  types.forEach(key=>{
+    const l=node('li')
+    l.append(node('i',legend[key][0],key),legend[key][1])
+    $('legend').append(l)
+  })
+  inspect(ws,summary)
+}
+function inspect(ws,summary) {
+  const look=$('look')
+  if (!summary.consistent) {
+    look.replaceChildren(node('strong',tr('No ledger satisfies all three facts','세 가지가 동시에 맞을 수 없습니다')))
+    const facts=a.explainConflict(disputed)
+    look.append(node('p',facts.map(x=>(ko?({'Wave C':'C조','Dock 4':'4번대'}[x.label]||x.label):x.label)+' = '+x.count).join('  ·  ')))
+    look.append(node('p',tr('Drop any one of these facts and the other two can coexist. This does not identify the faulty report.',
+      '세 근거 중 하나만 빼면 나머지 둘은 함께 성립합니다. 어느 근거가 잘못됐는지는 알 수 없습니다.')))
+    return
+  }
+  const pair=a.witness(ws,selected)
+  const count=ws.filter(m=>m&a.bit(selected)).length
+  look.replaceChildren(node('strong',selected+' · '+tr('accepted in '+count+' of '+ws.length+' ledgers',ws.length+'가지 중 '+count+'가지에서 접수')))
+  if (pair) {
+    look.append(node('p',tr('Both of these ledgers fit the same evidence. Each lists accepted slips.','아래 두 내역은 현재 근거에 모두 부합합니다. 접수된 번호만 표시합니다.')))
+    for (const [title,ids] of [[tr('With '+selected,selected+' 포함'),pair.yes],[tr('Without it',selected+' 제외'),pair.no]]){
+      const p=node('div',null,'example')
+      p.append(node('b',title),node('code',ids.join(' ')))
+      look.append(p)
+    }
+  } else {
+    const s=selected==='S08'?tr('S09 fills the only accepted place in wave C. S08 was absent at the cutoff.',
+         'C조 접수 한 자리는 S09로 채워집니다. 집계 시각에 S08은 빠져 있었습니다.'):
+      summary.skip.includes(selected)?tr('Every remaining reconstruction includes this slip. Skip it.',
+         '남은 모든 경우의 접수 내역에 이 번호가 있습니다. 다시 보내지 마세요.'):
+        tr('No remaining reconstruction includes this slip at 14:05.','남은 모든 경우에서 14시 5분 현재 이 번호가 빠져 있습니다.')
+    look.append(node('p',s))
+    if(mode==='moving'&&!count)look.append(node('p',tr('A delayed write could still accept it.','지연된 요청이 아직 접수될 수 있습니다.')))
+  }
+}
+function result(ws,s){
+  const panel=$('result'), n=s.candidate.length
+  const title=mode==='conflict'?tr('Stop this batch','전체 보류'):mode==='moving'?tr('Hold all retries','재전송 보류'):
+    n===1?tr('S08 only','S08 한 건'):tr(n+' candidates','후보 '+n+'건')
+  const copy=mode==='conflict'?tr('Dock 4 requires S09. Wave C has room for just one, so the report that S08 was accepted cannot also be right. Ask for a corrected tally.',
+    '4번대 집계에는 S09가 들어가야 합니다. C조는 단 한 건만 접수됐으니 S08도 접수됐다는 기록과 충돌합니다. 집계를 다시 확인하세요.'):
+    mode==='moving'?tr('S08 was absent at 14:05. A late write could make a resend at 14:06 a duplicate. Confirm the queue is settled and check a fresh tally first.',
+    '14시 5분에는 S08이 누락됐지만 늦게 접수될 수 있습니다. 처리가 끝났는지 확인한 뒤 최신 집계를 받으세요.'):
+    n===1?tr('Dock 4 accepted all three of its slips. One is S09, which fills wave C. That leaves no place for S08 in the accepted set.',
+    '4번 출고대는 세 건을 모두 접수했습니다. 그중 S09가 C조의 유일한 접수 건입니다. 따라서 S08은 접수되지 않았습니다.'):
+    tr('Absent in every remaining ledger while the queue is paused.','접수가 멈춘 상태에서 남은 모든 경우에 빠져 있는 번호입니다.')+' '+s.candidate.join(' · ')
+  panel.replaceChildren(node('h2',tr('Resend decision','재발주 판단')),node('h3',title),node('p',copy),
+    node('p',tr(s.skip.length+' confirmed · '+n+(n===1?' candidate · ':' candidates · ')+s.hold.length+' on hold',
+      '접수 확정 '+s.skip.length+'건 · 후보 '+n+'건 · 보류 '+s.hold.length+'건'),'sublabel'))
+  ask=a.strategy(ws)
+  const canAsk=!!ask?.id
+  set('next',mode==='conflict'?tr('Check the cutoff','집계 시각 확인'):canAsk?tr('Next question','다음 질문'):tr('Ledger resolved','접수 내역 확정'))
+  set('asktext',!ask?tr('Do not infer missing lines from a contradiction. Return to the frozen queue to remove the disputed note.',
+    '서로 모순된 기록으로 누락을 추정하면 안 됩니다. 접수 정지 탭에서 메모를 뺀 경우를 확인하세요.'):
+    canAsk?tr('Was '+ask.id+' accepted by 14:05?', '14시 5분까지 '+ask.id+' 번호가 접수됐나요?'):
+    tr('Only one ledger remains at the cutoff. The live queue status still governs resends.','집계 시각의 내역이 하나로 좁혀졌습니다. 재발주 전에 현재 처리 상태를 확인하세요.'))
+  $('undo').disabled=!answers.length
+  document.querySelector('.reply').hidden=!canAsk
+  document.querySelector('[data-choice=yes]').textContent=tr('Yes, accepted','접수됨')
+  document.querySelector('[data-choice=no]').textContent=tr('No, absent','누락됨')
+  const path=answers.map(x=>x.id+(x.accepted?' ✓':' ×')).join('  →  ')
+  const rest=canAsk?tr('Try either answer. At most '+ask.depth+' more '+(ask.depth===1?'question':'questions')+' to identify the whole ledger.',
+    '어느 답이든 눌러 보세요. 전체를 확인하려면 최대 '+ask.depth+'번 더 질문하면 됩니다.'):''
+  set('path',[path,rest].filter(Boolean).join('  ·  '))
+}
+function render(){
+  header()
+  const ws=a.remaining(mode==='conflict'?disputed:answers)
+  const s=a.summarize(ws,mode==='moving'?'moving':'frozen')
+  showGrid(ws,s)
+  result(ws,s)
+  set('showall',tr('Compare the possible ledgers and question budgets','접수 내역별 비교와 필요한 질문 수'))
+  const area=$('scenarios')
+  area.replaceChildren(node('p',tr('Initially, three yes/no questions suffice if each answer can change the next question. Two questions have only four outcomes for six ledgers.',
+    '처음 가능한 내역은 여섯 가지입니다. 답에 따라 다음 질문을 바꾸면 최대 세 번이면 됩니다. 두 번만 물어보면 답의 조합이 네 가지뿐입니다.')))
+  area.append(node('p',tr('A single fixed checklist needs at least four slips. One shortest set is ', '한 번에 묻는다면 최소 네 번호가 필요합니다. 예를 들면 ')+fixedSet.join(' · ')+tr('. All 286 three-slip sets leave a tie.','입니다. 세 개씩 고르는 286가지 조합은 모두 구분하지 못합니다.')))
+  area.append(node('p',tr('Remaining ledgers list accepted slips only. Counts are possibilities, not probabilities.','남은 각 내역에서 접수된 번호만 표시합니다. 경우의 수로 확률을 알 수는 없습니다.')))
+  for(const m of ws){
+    const line=node('div',null,'refline')
+    line.append(node('b',tr('Case ','경우 ')+(original.indexOf(m)+1)),node('code',a.names(m).join('   ')))
+    area.append(line)
+  }
+  if(!ws.length)area.append(node('strong',tr('No matching ledger.','일치하는 내역이 없습니다.')))
+}
+function reset(next){
+  mode=next
+  answers=[]
+  selected='S08'
+  render()
+}
+for (const btn of document.querySelectorAll('[data-mode]')) btn.onclick=()=>reset(btn.dataset.mode)
+for (const btn of document.querySelectorAll('[data-choice]')) btn.onclick=()=>{
+  if(!ask?.id)return
+  selected=ask.id
+  answers.push({id:ask.id,accepted:btn.dataset.choice==='yes'})
+  render()
+  if(!ask?.id)$('undo').focus({preventScroll:true})
+}
+$('undo').onclick=()=>{answers.pop();selected=answers.at(-1)?.id||'S08';render()}
+$('reset').onclick=()=>reset('frozen')
+$('lang').onclick=()=>{ko=!ko;render()}
+set('hash',sample.pin.sha256)
+set('root',sample.pin.stateRoot)
+for(const [i,c] of sample.cards.entries()){
+  const opt=node('option',String(i+1)+' · '+c.content.split('\n')[0].replace(/^# /,''))
+  opt.value=String(i)
+  $('sources').append(opt)
+}
+$('sources').value=ko?'7':'0'
+$('sources').onchange=evidence
+evidence()
+render()
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="An offline dispatch exercise. Use exact counts and yes/no questions to reconstruct what happened to thirteen order lines after a lost acknowledgement.">
+<link rel="canonical" href="https://baljugalpi.spacev-7383.chatgpt.site/dispatch">
+<meta property="og:title" content="Dispatch K7 · Which slips can we resend?">
+<meta property="og:description" content="Six possible ledgers and one lost acknowledgement. Use the counts to decide what can be resent. A synthetic offline exercise in English and Korean.">
+<title>Which slips can we resend? · Dispatch K7</title>
+<style>/*style*/</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 38" width="36" height="36"><path fill="#f7cd62" stroke="#193d38" stroke-width="2" d="m19 2 16 8v17l-16 9-16-9V10Z"/><path fill="none" stroke="#193d38" stroke-linejoin="round" stroke-width="2" d="m3 10 16 8 16-8M19 18v18M11 6l16 8v7"/></svg><span>Dispatch <b>K7</b></span></div>
+<div class="tools"><button id="lang" lang="ko">한국어</button><button id="reset"></button></div></header>
+<main>
+<section class="mast"><div><p class="eyebrow" id="intro"></p><h1 id="heading"></h1><p id="question"></p></div><div class="clock"><b>14:05</b><span id="stamp"></span></div></section>
+<div class="modes" role="group" id="modes"><button data-mode="frozen"></button><button data-mode="moving"></button><button data-mode="conflict"></button></div>
+<p id="story"></p>
+<div class="work">
+<section id="ledger"><div class="cap"><h2 id="gridtitle"></h2><span id="worlds"></span></div>
+<p class="note" id="instructions"></p>
+<table id="matrix"></table>
+<ul class="legend" id="legend"></ul>
+<div id="look" aria-live="polite"></div>
+</section>
+<section class="right">
+<div class="answer"><div id="result" aria-live="polite"></div></div>
+<div id="ask"><div class="cap"><h2 id="next"></h2><button id="undo"></button></div><p id="asktext"></p><div class="reply"><button data-choice="yes"></button><button data-choice="no"></button></div><p id="path"></p></div>
+</section>
+</div>
+<div class="below">
+<details id="options"><summary id="showall"></summary><div class="inside" id="scenarios"></div></details>
+<details id="evidence"><summary id="sourceLabel"></summary><div class="inside"><p id="limits"></p><div class="digests"><b>SHA-256</b><code id="hash"></code><b>stateRoot</b><code id="root"></code></div><select id="sources" aria-label="Evidence card"></select><pre id="record"></pre><pre id="receipt"></pre></div></details>
+</div>
+</main>
+<footer><span id="notice"></span><span>Apache-2.0 · K7</span></footer>
+<noscript>Open this file with JavaScript enabled to explore the ledger.</noscript>
+<script>/*code*/</script>
+</body>
+</html>
